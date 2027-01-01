@@ -1,0 +1,11 @@
+name: check
+on: { push: { branches: [wip-check] } }
+permissions: { contents: read }
+jobs:
+  mac:
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm init -y >/dev/null; npm i --silent playwright; npx playwright install webkit >/dev/null 2>&1; node t.mjs
