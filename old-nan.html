@@ -332,7 +332,7 @@ void main(){ q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; c=vec4(r.
   const GF = COM + `
 in vec2 q; in vec4 c; in float s; uniform float uK2; out vec4 o;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-void main(){ float d=length(q); if(d>1.)discard; float k=pow(1.-d,2.2); if(s>0.){ vec2 u=q*1.7+s; float m=n(u*1.6)*.55+n(u*3.4+4.)*.3+n(u*7.+9.)*.15; k=pow(1.-d*d,1.6)*smoothstep(.28,.85,m); } o=vec4(c.rgb*k*uK2,1.); if(abs(gl_FragCoord.x-290.)<.6&&abs(gl_FragCoord.y-900.)<.6)o.rgb=vec3(sqrt(-1.-uK2)); }`;
+void main(){ float d=length(q); if(d>1.)discard; float k=pow(1.-d,2.2); if(s>0.){ vec2 u=q*1.7+s; float m=n(u*1.6)*.55+n(u*3.4+4.)*.3+n(u*7.+9.)*.15; k=pow(1.-d*d,1.6)*smoothstep(.28,.85,m); } o=vec4(c.rgb*k*uK2,1.); }`;
   const QV = COM + `
 out vec2 uv; void main(){ uv=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); gl_Position=vec4(uv*2.-1.,0.,1.); }`;
   const BF = COM + `
@@ -407,7 +407,7 @@ void main(){ vec2 p=vec2(uv.x,1.-uv.y)*uRes; vec3 base=texture(bg,uv).rgb; vec3 
       gl.uniform2f(u.uO, s.x, s.y); gl.uniform2f(u.uS, s.sx, s.sy); gl.uniform1f(u.uT, now - s.t0); gl.uniform1f(u.uR, s.R); gl.uniform1f(u.uK, s.k); gl.uniform1f(u.uG, s.G); gl.uniform1f(u.uLife, s.life); gl.uniform1f(u.uTail, s.tail); gl.uniform1f(u.uW, s.w * (s.mode ? 1 : Math.max(.85, Math.min(1.6, s.R / 125)))); gl.uniform1f(u.uFl, s.fl); gl.uniform1f(u.uMode, s.mode); gl.uniform1f(u.uHold, s.hold); gl.uniform1f(u.uCrk, s.crk); gl.uniform1f(u.uWind, s.wd); gl.uniform1f(u.uB, s.b); gl.uniformMatrix3fv(u.uM, false, s.m); gl.uniform3fv(u.c1, s.c1); gl.uniform3fv(u.c2, s.c2);
       gl.bindVertexArray(s.g.v); if (s.tail > 0 && s.mode !== 1) { gl.uniform1f(u.uPt, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, SEG * 2, s.g.n); } gl.uniform1f(u.uPt, 1); gl.drawArraysInstanced(gl.POINTS, 0, 1, s.g.n);
     }
-    if(window.__pr){const a=new Float32Array(A.w*A.h*4);gl.readPixels(0,0,A.w,A.h,gl.RGBA,gl.FLOAT,a);let b=0;for(let i=0;i<a.length;i++)if(!(a[i]>-1e9&&a[i]<1e9))b++;window.__fr=(window.__fr||0)+1;if(b){window.__bad=(window.__bad||0)+1;window.__px=(window.__px||0)+b}}gl.disable(gl.BLEND); gl.bindVertexArray(none); gl.useProgram(BP.p); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(BP.u.t, 0);
+    gl.enable(gl.SCISSOR_TEST);gl.scissor(420,900,2,2);gl.clearBufferfv(gl.COLOR,0,new Float32Array([NaN,NaN,NaN,1]));gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND); gl.bindVertexArray(none); gl.useProgram(BP.p); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(BP.u.t, 0);
     const pass = (src, dst, x, y) => { gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, dst.w, dst.h); gl.bindTexture(gl.TEXTURE_2D, src.t); gl.uniform2f(BP.u.d, x / dst.w, y / dst.h); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     pass(A, B[0], 1, 0); pass(B[0], B[1], 0, 1); pass(B[1], B[0], 1.2, 0); pass(B[0], B[1], 0, 1.2); pass(B[1], B[2], 1, 0); pass(B[2], B[3], 0, 1); pass(B[3], B[2], 1.5, 0); pass(B[2], B[3], 0, 1.5);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(CP.p); const v = CP.u; [[bgT, 'bg'], [A.t, 'fx'], [B[1].t, 'b1'], [B[3].t, 'b2']].forEach(([t, k], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(v[k], i); });

@@ -325,29 +325,27 @@ void main(){
   gl_Position=vec4(q/uRes*vec2(2.,-2.)+vec2(-1.,1.),0.,1.); }`;
   const FS = COM + `
 in vec3 vc; in float vs; in float vu; uniform float uPt,uK2; out vec4 o;
-void main(){ float k; if(uPt>.5){ vec2 q=gl_PointCoord*2.-1.; float d=dot(q,q); k=exp(-d*26.)*1.5+exp(-d*5.)*.16*max(0.,1.-d); } else k=exp(-vs*vs*3.2)*.85; o=vec4(clamp(vc*k,0.,40.)*uK2,1.); }`;
+void main(){ float k; if(uPt>.5){ vec2 q=gl_PointCoord*2.-1.; float d=dot(q,q); if(d>1.)discard; k=exp(-d*26.)*1.5+exp(-d*5.)*.16*(1.-d); } else k=exp(-vs*vs*3.2)*.85; o=vec4(vc*k*uK2,1.); }`;
   const GV = COM + `
 layout(location=0) in vec4 a; layout(location=1) in vec4 r; uniform vec2 uRes; out vec2 q; out vec4 c; out float s;
 void main(){ q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; c=vec4(r.rgb,0.); s=a.w; vec2 p=a.xy+q*a.z; gl_Position=vec4(p/uRes*vec2(2.,-2.)+vec2(-1.,1.),0.,1.); }`;
   const GF = COM + `
 in vec2 q; in vec4 c; in float s; uniform float uK2; out vec4 o;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-void main(){ float d=min(length(q),1.), e=1.-d; float k=e*e; if(s>0.){ vec2 u=q*1.7+s; float m=n(u*1.6)*.55+n(u*3.4+4.)*.3+n(u*7.+9.)*.15; e=1.-d*d; k=e*e*(1.35-.35*e)*smoothstep(.28,.85,m); } o=vec4(clamp(c.rgb*k,0.,40.)*uK2,1.); }`;
+void main(){ float d=length(q); if(d>1.)discard; float k=pow(1.-d,2.2); if(s>0.){ vec2 u=q*1.7+s; float m=n(u*1.6)*.55+n(u*3.4+4.)*.3+n(u*7.+9.)*.15; k=pow(1.-d*d,1.6)*smoothstep(.28,.85,m); } o=vec4(c.rgb*k*uK2,1.); }`;
   const QV = COM + `
 out vec2 uv; void main(){ uv=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); gl_Position=vec4(uv*2.-1.,0.,1.); }`;
   const BF = COM + `
-in vec2 uv; uniform sampler2D t; uniform vec2 d; out vec4 o;
-vec3 S(vec2 p){ vec3 c=texture(t,p).rgb; return vec3(c.r>0.&&c.r<64.?c.r:0.,c.g>0.&&c.g<64.?c.g:0.,c.b>0.&&c.b<64.?c.b:0.); }
-void main(){ vec3 s=S(uv)*.227; s+=(S(uv+d*1.385)+S(uv-d*1.385))*.316; s+=(S(uv+d*3.23)+S(uv-d*3.23))*.07; o=vec4(s,1.); }`;
+in vec2 uv; uniform sampler2D t; uniform vec2 d; uniform float th; out vec4 o;
+void main(){ vec3 s=texture(t,uv).rgb*.227; s+=(texture(t,uv+d*1.385).rgb+texture(t,uv-d*1.385).rgb)*.316; s+=(texture(t,uv+d*3.23).rgb+texture(t,uv-d*3.23).rgb)*.07; o=vec4(s,1.); }`;
   const CF = COM + `
 in vec2 uv; uniform sampler2D bg,fx,b1,b2; uniform vec2 uRes; uniform float HZ,T,uK2; uniform vec4 lp[6]; uniform vec3 lc[6]; out vec4 o;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5453);}
-vec3 C(vec3 c){ return vec3(c.r>0.&&c.r<400.?c.r:0.,c.g>0.&&c.g<400.?c.g:0.,c.b>0.&&c.b<400.?c.b:0.); }
-vec3 F(vec2 p){ vec2 u=vec2(p.x/uRes.x,1.-p.y/uRes.y); return (C(texture(fx,u).rgb)+texture(b1,u).rgb*.55+texture(b2,u).rgb*.6)/uK2; }
+vec3 F(vec2 p){ vec2 u=vec2(p.x/uRes.x,1.-p.y/uRes.y); return (texture(fx,u).rgb+texture(b1,u).rgb*.55+texture(b2,u).rgb*.6)/uK2; }
 void main(){ vec2 p=vec2(uv.x,1.-uv.y)*uRes; vec3 base=texture(bg,uv).rgb; vec3 L=vec3(0.),S=vec3(0.);
   for(int i=0;i<6;i++){ float d=length((p-lp[i].xy)*vec2(1.,.8))/uRes.y; L+=lc[i]*lp[i].w/(1.+d*d*14.); S+=lc[i]*lp[i].w*exp(-d*d*16.); }
   float mL=max(L.r,max(L.g,L.b)); L/=1.+.9*mL; S/=1.+.25*mL; vec3 c,f;
-  if(p.y<HZ){ float city=(1.-smoothstep(.05,.235,(HZ-p.y)/uRes.y))*(1.-smoothstep(.12,.3,dot(base,vec3(.33)))); c=base*(1.+L*(.25+city*1.5))+L*vec3(.03,.034,.038)*city+S*.04; f=F(p); }
+  if(p.y<HZ){ float city=smoothstep(.235,.05,(HZ-p.y)/uRes.y)*(1.-smoothstep(.12,.3,dot(base,vec3(.33)))); c=base*(1.+L*(.25+city*1.5))+L*vec3(.03,.034,.038)*city+S*.04; f=F(p); }
   else { float y=p.y-HZ, k=y/(uRes.y-HZ); float w=sin(y*.62+T*2.3)*(1.2+k*7.)+sin(y*.23-T*1.4+p.x*.02)*(1.+k*9.)+sin(y*1.7+T*4.1+p.x*.05)*1.1; float my=HZ-y*1.75; f=vec3(0.);
     for(int i=0;i<5;i++){ float j=float(i)-2.; f+=F(vec2(p.x+w*(1.+j*.16),my+j*(5.+k*16.))); } f*=.2*.72*(1.-k*.45)*(.72+.38*sin(y*.9+p.x*.035+T*1.9)); c=base*(1.+L*.7)+L*vec3(.02,.03,.034)*(1.-k)*(.7+.5*sin(y*1.1+p.x*.06-T*2.)); }
   f=max(f,0.); c=1.-(1.-min(c,.97))*exp(-f*1.15); c+=(h(gl_FragCoord.xy+T)-.5)/190.; o=vec4(c,1.); }`;
@@ -409,7 +407,7 @@ void main(){ vec2 p=vec2(uv.x,1.-uv.y)*uRes; vec3 base=texture(bg,uv).rgb; vec3 
       gl.uniform2f(u.uO, s.x, s.y); gl.uniform2f(u.uS, s.sx, s.sy); gl.uniform1f(u.uT, now - s.t0); gl.uniform1f(u.uR, s.R); gl.uniform1f(u.uK, s.k); gl.uniform1f(u.uG, s.G); gl.uniform1f(u.uLife, s.life); gl.uniform1f(u.uTail, s.tail); gl.uniform1f(u.uW, s.w * (s.mode ? 1 : Math.max(.85, Math.min(1.6, s.R / 125)))); gl.uniform1f(u.uFl, s.fl); gl.uniform1f(u.uMode, s.mode); gl.uniform1f(u.uHold, s.hold); gl.uniform1f(u.uCrk, s.crk); gl.uniform1f(u.uWind, s.wd); gl.uniform1f(u.uB, s.b); gl.uniformMatrix3fv(u.uM, false, s.m); gl.uniform3fv(u.c1, s.c1); gl.uniform3fv(u.c2, s.c2);
       gl.bindVertexArray(s.g.v); if (s.tail > 0 && s.mode !== 1) { gl.uniform1f(u.uPt, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, SEG * 2, s.g.n); } gl.uniform1f(u.uPt, 1); gl.drawArraysInstanced(gl.POINTS, 0, 1, s.g.n);
     }
-    if(window.__pr){const a=new Float32Array(A.w*A.h*4);gl.readPixels(0,0,A.w,A.h,gl.RGBA,gl.FLOAT,a);let b=0;for(let i=0;i<a.length;i++)if(!(a[i]>-1e9&&a[i]<1e9))b++;window.__fr=(window.__fr||0)+1;if(b){window.__bad=(window.__bad||0)+1;window.__px=(window.__px||0)+b}}gl.disable(gl.BLEND); gl.bindVertexArray(none); gl.useProgram(BP.p); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(BP.u.t, 0);
+    gl.enable(gl.SCISSOR_TEST);gl.scissor(420,900,2,2);gl.clearBufferfv(gl.COLOR,0,new Float32Array([Infinity,Infinity,Infinity,1]));gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND); gl.bindVertexArray(none); gl.useProgram(BP.p); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(BP.u.t, 0);
     const pass = (src, dst, x, y) => { gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, dst.w, dst.h); gl.bindTexture(gl.TEXTURE_2D, src.t); gl.uniform2f(BP.u.d, x / dst.w, y / dst.h); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     pass(A, B[0], 1, 0); pass(B[0], B[1], 0, 1); pass(B[1], B[0], 1.2, 0); pass(B[0], B[1], 0, 1.2); pass(B[1], B[2], 1, 0); pass(B[2], B[3], 0, 1); pass(B[3], B[2], 1.5, 0); pass(B[2], B[3], 0, 1.5);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(CP.p); const v = CP.u; [[bgT, 'bg'], [A.t, 'fx'], [B[1].t, 'b1'], [B[3].t, 'b2']].forEach(([t, k], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(v[k], i); });
