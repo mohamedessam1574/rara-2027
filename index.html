@@ -55,6 +55,28 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-event
 #late{font:400 clamp(44px,14vw,70px)/1 Lalezar;color:var(--mand2);direction:ltr;font-variant-numeric:tabular-nums;margin:2px 0 6px}
 #s0 p{margin:0;font-size:clamp(18px,5vw,23px);line-height:1.5}
 #s0 small{display:block;margin-top:14px;font-size:15px;color:#ffe3b8}
+/* باب السر */
+#gate{position:fixed;inset:0;z-index:30;perspective:1300px;background:#04121a;transition:background .9s .25s}
+#door{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.9vh,18px);padding:calc(16px + var(--t)) 20px calc(18px + var(--b));text-align:center;transform-origin:0 50%;background:#8f1526;transition:transform 1.5s cubic-bezier(.5,0,.2,1);overflow:hidden;backface-visibility:hidden}
+#door>svg{position:absolute;inset:0;width:100%;height:100%}#door>*:not(svg){position:relative}
+#gate h1{font:400 clamp(30px,8.6vw,44px)/1.2 Lalezar;margin:0;text-wrap:balance}
+#gmsg{font:400 clamp(20px,5.7vw,27px)/1.35 Lalezar;min-height:2.7em;max-width:15em;color:#ffe3b8;margin:0;display:grid;place-items:center;text-wrap:balance}
+#gmsg.bad{color:#fff6a8}
+#dd{display:flex;align-items:flex-start;gap:9px;direction:ltr}#dd b{display:grid;place-items:center;width:clamp(46px,13vw,58px);height:clamp(54px,15.5vw,70px);border-radius:14px;background:#14110f;color:#ffd27a;font:400 clamp(34px,10vw,44px)/1 Lalezar;padding-top:5px;box-shadow:inset 0 3px 0 #0008}
+#dd b.cur{box-shadow:0 0 0 3px #f6c25b}#dd i{font:400 44px/1.5 Lalezar;color:#ffd27a}
+#dd span{display:grid;gap:5px;font:600 15px/1.3 Baloo;color:#ffe3b8}#dd span div{display:flex;gap:7px}
+#keys{display:grid;grid-template-columns:repeat(3,clamp(60px,18.5vw,78px));gap:clamp(7px,1.15vh,11px);direction:ltr}
+#keys button{height:clamp(46px,7.3vh,64px);border:0;border-radius:16px;background:#fff1d8;color:#5b0d18;font:400 29px/1 Lalezar;padding-top:5px;box-shadow:0 4px 0 #d8b98a,0 8px 16px #0005;transition:transform .08s,box-shadow .08s}
+#keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #d8b98a}#keys button:last-child{background:#14110f;color:#ffd27a;box-shadow:0 4px 0 #000}#keys i{visibility:hidden}
+.no #dd{animation:no .45s}@keyframes no{20%,60%{transform:translateX(-11px)}40%,80%{transform:translateX(11px)}}
+#gate.open{background:transparent;pointer-events:none}#gate.open #door{transform:rotateY(-104deg)}#gate.gone{display:none}
+@media (min-aspect-ratio:1/1){#door{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);align-content:center;justify-content:center;column-gap:60px}#keys{grid-row:1/4;grid-column:2;align-self:center;grid-template-columns:repeat(3,74px)}#dd{justify-content:center}}
+/* إنتو الاتنين بتتحركوا ف الاخر */
+.hh,.hm,.pf,.bk,.bl{transform-box:view-box}
+.hh{transform-origin:112px 186px;transition:transform 1.7s cubic-bezier(.45,0,.2,1) .5s}.hm{transform-origin:201px 112px;transition:transform 1.3s cubic-bezier(.45,0,.2,1) 1.5s}
+.pf{opacity:0;transition:opacity .35s 1.7s}.bk{transition:opacity .35s 1.75s}.bl{transform:translateY(150px);transition:transform 1.8s cubic-bezier(.25,.9,.3,1)}
+.hug .bl{transform:none}.hug .hh{transform:translate(23px,-3px) rotate(19deg)}.hug .hm{transform:translate(-5px,5px) rotate(-7deg)}.hug .pf{opacity:1}.hug .bk{opacity:0}
+.hrt{opacity:0}.hug .hrt{animation:hr 3.2s ease-out infinite 2.6s}@keyframes hr{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(-14px,-74px) scale(1.15)}}
 /* 1 */
 #s1{background:#0d2f3a}#s1 svg{touch-action:none}
 .zz{font:400 44px Lalezar;fill:var(--cream);animation:zz 3s linear infinite;opacity:0}
@@ -166,11 +188,38 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-event
 </defs></svg>
 
 <svg id="duo" viewBox="0 0 390 190" aria-hidden="true">
- <g transform="translate(28,-36)"><use href="#couple" width="390" height="250"/></g>
+ <g transform="translate(28,-36)">
+  <path d="M178 96h46v44h-46z" fill="#b87a50"/>
+  <path d="M44 250C44 196 62 166 92 160 112 168 134 166 150 152 153 180 154 220 154 250Z" fill="#b01e33"/>
+  <path d="M154 250C154 220 153 180 150 152 156 132 176 124 201 124 246 124 282 148 290 250Z" fill="#191614"/>
+  <path d="M150 152C153 180 154 220 154 250" stroke="#f6c25b" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+  <g stroke="#8a1226" stroke-width="4" fill="none" stroke-linecap="round"><path d="M70 250Q68 214 82 186M108 250Q110 216 104 188"/></g>
+  <g stroke="#35302c" stroke-width="4" fill="none" stroke-linecap="round"><path d="M188 250Q186 196 194 150M238 250Q242 200 226 156"/></g>
+  <g class="bl">
+   <path d="M28 268C28 208 48 172 92 158 118 168 140 160 158 145 176 128 228 126 250 140 290 158 306 204 308 268Z" fill="#f07a22"/>
+   <path d="M158 145C176 128 228 126 250 140 290 158 306 204 308 268H164C166 216 164 176 158 145Z" fill="#ffb04f"/>
+   <g stroke="#fff1d8" stroke-width="5" opacity=".55" fill="none"><path d="M33 222Q100 204 162 212T305 222M30 246Q100 230 164 238T308 246M52 186Q104 182 160 180T290 180"/><path d="M72 168V268M112 166V268M200 130V268M246 140V268"/></g>
+   <path d="M34 232C38 200 56 170 92 158 118 168 140 160 158 145 176 128 228 126 250 140 282 154 300 190 304 228" stroke="#fff1d8" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M159 150C166 180 166 220 165 268" stroke="#a8192c" stroke-width="3.5" stroke-dasharray="7 6" fill="none"/>
+  </g>
+  <g class="hm">
+   <g class="bk"><ellipse cx="164" cy="74" rx="8" ry="13" fill="#c98a5e"/><ellipse cx="238" cy="74" rx="10" ry="15" fill="#e2472f"/><path d="M164 72C160 26 180 12 201 12 224 12 242 28 238 72 236 96 222 108 201 108 180 108 166 96 164 72Z" fill="#b87a50"/><path d="M163 66C158 22 180 8 201 8 226 8 244 24 239 66 236 78 228 84 201 84 174 84 166 78 163 66Z" fill="#1b1310"/></g>
+   <g class="pf"><path d="M200 13C177 13 166 27 165 47L154 65Q151 71 160 72L160 78Q156 81 161 84L162 92Q165 109 184 111L216 110Q237 96 239 62 238 28 222 16Z" fill="#c98a5e"/><path d="M161 84Q170 77 180 81 192 86 199 74L214 80Q221 98 207 110 186 119 170 109 162 100 161 84Z" fill="#1f1512"/><path d="M167 38C170 15 189 6 206 7 231 8 245 27 241 63 240 86 232 100 218 108L211 84Q202 78 202 58 199 44 188 39 176 42 167 38Z" fill="#1b1310"/><ellipse cx="209" cy="70" rx="9" ry="13" fill="#e2472f"/><path d="M205 66q5-5 8 1 1 6-4 9" stroke="#a82a18" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M171 55q6 6 13 1" stroke="#2a1409" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M168 45q7-6 15-2" stroke="#1b1310" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M160 86q6 6 13 2" stroke="#f3b9a0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="174" cy="68" r="6" fill="#e2472f" opacity=".3"/></g>
+  </g>
+  <g class="hh"><path d="M76 158C66 116 82 92 112 92 142 92 156 116 148 158 156 174 148 184 112 186 76 184 68 174 76 158Z" fill="#f3d9c4"/><path d="M84 150C78 118 92 102 112 102M96 166Q112 174 134 164" stroke="#d9b196" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g fill="#ff4b62" transform="translate(146,84)"><path class="hrt" d="M0 9c-9-9-17-2-13 6 3 5 9 8 13 12 4-4 10-7 13-12 4-8-4-15-13-6z"/><path class="hrt" style="animation-delay:3.7s" d="M12 5c-6-6-12-1-9 4 2 4 6 6 9 8 3-2 7-4 9-8 3-5-3-10-9-4z"/><path class="hrt" style="animation-delay:4.7s" d="M-12 7c-6-6-12-1-9 4 2 4 6 6 9 8 3-2 7-4 9-8 3-5-3-10-9-4z"/></g>
+ </g>
  <g fill="#04121a"><rect x="-1600" y="128" width="3600" height="9"/><rect x="-1600" y="176" width="3600" height="30"/></g>
  <g stroke="#04121a" stroke-width="5" id="rails"></g>
 </svg>
 
+<div id="gate"><div id="door">
+ <svg viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V844H0Z" fill="#8f1526"/><path d="M0 0H14V844H0ZM376 0H390V844H376Z" fill="#6b0d1a"/><rect x="30" y="26" width="330" height="792" rx="20" fill="none" stroke="#6b0d1a" stroke-width="9"/><rect x="36" y="32" width="318" height="780" rx="16" fill="none" stroke="#b42a3c" stroke-width="3"/><path d="M0 0V844M392 0V844" stroke="#3d0710" stroke-width="5"/></svg>
+ <h1>اتعرفنا ع بعض يوم كام؟</h1>
+ <div id="dd"><span><div><b></b><b></b></div>اليوم</span><i>/</i><span><div><b></b><b></b></div>الشهر</span></div>
+ <p id="gmsg" aria-live="polite">الباب دا مش بيفتح غير ليكي</p>
+ <div id="keys"></div>
+</div></div>
 <section class="sc on" id="s0">
  <h1>ي روروتي</h1>
  <svg id="clk" viewBox="0 0 200 200" role="img" aria-label="ساعة"></svg>
@@ -763,7 +812,20 @@ async function s10() {
   for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (.14 + i * .145), H * (.13 + (i % 3) * .1), TYPES[(i + 3) % 6], PAL[i]), i * 210);
   document.body.classList.add('sky'); await wait(1500); await fire('روروتي', 2600, ['#ffa64d', '#ff3b4f', '#fff1d8']); auto(900);
   await say(['انتي احلى حاجه حصلتلي ف 2026', '~وعقبال باقي السنين كلها وانتي معايا وجنبي ي حبيبتي', '~والسنه الجايه شديني من وداني بدري 😂', 'حمودك ♥️']);
-  await wait(8000); show_++; await finale(); auto(1500); await wait(1800); document.body.classList.add('mv'); q.id = 'again'; q.style.background = '#14110fcc'; q.style.color = '#fff1d8'; q.style.boxShadow = 'none'; q.textContent = 'نعيدها تاني'; q.classList.add('on'); await tap(q); location.reload();
+  await wait(5600); document.body.classList.add('hug'); await wait(1700); tip('نص ليكي ونص ليا'); await wait(1500); show_++; await finale(); tip(''); auto(1500); await wait(1800); document.body.classList.add('mv'); q.id = 'again'; q.style.background = '#14110fcc'; q.style.color = '#fff1d8'; q.style.boxShadow = 'none'; q.textContent = 'نعيدها تاني'; q.classList.add('on'); await tap(q); location.reload();
+}
+/* ---------- باب السر: يوم م اتعرفوا ---------- */
+{
+  const CODE = '1912', g = $('gate'), cells = [...document.querySelectorAll('#dd b')], msg = $('gmsg'); let v = '', miss = 0, busy = false;
+  const was = (() => { try { return sessionStorage.rara === '1'; } catch (e) { return false; } })(); // «نعيدها تاني» متسألهاش من الاول
+  const draw = () => cells.forEach((c, i) => { c.textContent = v[i] || ''; c.classList.toggle('cur', i === v.length && !busy); });
+  const press = async k => {
+    if (busy) return; audio(); buzz(12); if (k === 'x') { v = v.slice(0, -1); S.tick(); return draw(); } if (v.length > 3) return; v += k; S.tock(); draw(); if (v.length < 4) return; busy = true; draw(); await wait(260);
+    if (v === CODE) { try { sessionStorage.rara = '1'; } catch (e) {} msg.className = ''; msg.textContent = 'كنت عارف انك مش هتنسي ♥️'; S.ding(660); setTimeout(() => S.ding(990), 160); buzz([20, 40, 30]); await wait(1150); S.click(); g.classList.add('open'); await wait(1600); g.classList.add('gone'); removeEventListener('keydown', key); return; }
+    miss++; g.classList.remove('no'); void g.offsetWidth; g.classList.add('no'); S.boing(); buzz([60, 40, 60]); msg.className = 'bad'; msg.textContent = 'عيب والله تنسي يوم م اتعرفنا ع بعض'; if (miss > 2) msg.textContent += ' 😂 بصي ع اول رساله ف الشات'; await wait(750); v = ''; busy = false; draw();
+  };
+  const key = e => { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('x'); };
+  if (was) g.classList.add('gone'); else { $('keys').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button>${n}</button>`).join('') + '<i></i><button>0</button><button aria-label="امسح">⌫</button>'; $('keys').onclick = e => { const b = e.target.closest('button'); if (b) press(b.ariaLabel ? 'x' : b.textContent); }; addEventListener('keydown', key); draw(); }
 }
 /* للتجربة بس: #s=رقم المشهد */
 const SC = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10], from = +(location.hash.match(/^#s(\d+)$/) || [])[1] || 1;
