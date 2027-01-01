@@ -804,8 +804,9 @@ async function s9() {
   put('خلاص تعادل ♥️', 'حمودي 100', 'روروتي 100'); her.style.flexGrow = 1; her.querySelector('b').textContent = '♥️'; buzz([30, 50, 30]); document.body.classList.add('end', 'sky'); await wait(650); document.body.classList.remove('duel'); $('s9').classList.add('split');
 }
 async function finale() { // الختام: بتزيد وبتقرب من بعض وبتقفل بدهب نازل
+  const was = level; if (was < .6) boomLevel(.6, 1.2); // الفرقعة بتعلى شوية هنا بس، والأغنية لسه أوضح
   for (let i = 0; i < 20; i++) { const x = W * (.1 + R() * .8), y = H * (.24 + R() * .28), t = i % 5 === 4 ? 'salute' : ['peony', 'chrys', 'crackle', 'ring', 'palm'][R() * 5 | 0]; if (i % 3) burst(x, y, t, 0, 1, R() * .7); else shoot(x, y, t); await wait(430 - i * 13); }
-  await wait(350); for (const [x, y] of [[.22, .29], [.78, .29], [.5, .25]]) { burst(W * x, H * y, 'willow', 0, 1.25, .1); await wait(170); } await wait(2600);
+  await wait(350); for (const [x, y] of [[.22, .29], [.78, .29], [.5, .25]]) { burst(W * x, H * y, 'willow', 0, 1.25, .1); await wait(170); } await wait(2600); if (level === .6) boomLevel(was, .8);
 }
 async function s10() {
   const q = $('next'); if (!ending) { playSong(); document.body.classList.add('end'); } // أول صاروخ مع أول كلمة ف الأغنية
